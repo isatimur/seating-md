@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seating social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background: #14223b; color: #fff; font-family: "Schibsted Grotesk", system-ui, sans-serif; position: relative;
+    background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 32px 32px; }
+  .copy { position: absolute; left: 80px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .name { font: 500 24px/1 "DM Mono", monospace; color: #c9d3e6; display: flex; align-items: center; gap: 14px; }
+  .name i { width: 14px; height: 14px; border-radius: 50%; background: #ff6a4d; box-shadow: 0 0 0 6px rgba(255,106,77,.22); }
+  h1 { font: 400 96px/1 "Gloock", Georgia, serif; letter-spacing: -.01em; }
+  p { font-size: 31px; line-height: 1.3; color: #d7deeb; }
+  .tags { font: 500 19px/1 "DM Mono", monospace; display: flex; gap: 14px; margin-top: 8px; }
+  .tags span { border: 1.5px solid rgba(255,255,255,.55); padding: 9px 13px; border-radius: 999px; }
+  .shadow { box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 30px 60px rgba(0,0,0,.5); position: absolute; }
+  .poster { width: 330px; right: 150px; top: 40px; transform: rotate(2deg); }
+  .card { width: 380px; right: 330px; top: 400px; transform: rotate(-4deg); }
+  .escort { width: 220px; right: 60px; top: 420px; transform: rotate(4deg); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name"><i></i>seating-md</div>
+    <h1>Seating</h1>
+    <p>Give your agent the guest list, get a seating chart for the wall and a place card for every guest.</p>
+    <div class="tags"><span>agent skill</span><span>zero-dep CLI</span><span>MIT</span></div>
+  </div>
+  <img class="shadow poster" src="../../site/shots/chart-classic.jpg" alt="">
+  <img class="shadow card" src="../../site/shots/card-gala.jpg" alt="">
+  <img class="shadow escort" src="../../site/shots/escort-kraft.jpg" alt="">
+</body>
+</html>

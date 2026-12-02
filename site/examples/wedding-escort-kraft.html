@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amara &amp; Tobias · escort cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Special+Elite&amp;family=Bitter:ital,wght@0,400;0,600;1,400&amp;family=Noto+Serif:wght@400;600&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;family=Noto+Serif+JP:wght@400;600&amp;family=Noto+Serif+KR:wght@400;600&amp;display=swap">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--pw:210mm;--ph:297mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8d5cf;min-height:100vh;padding:40px 16px}
+.doc{display:flex;flex-direction:column;align-items:center;gap:36px;color:var(--ink);font-family:var(--f-text)}
+.page{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--sheet,#fff);box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.fit{font-size:calc(var(--fbase,1em) * var(--fs,1))}
+.fit-one{white-space:nowrap;overflow:hidden;overflow-wrap:normal}
+.orn{display:flex;justify-content:center;color:var(--accent)}
+.orn svg{display:block;height:auto}
+.face{position:absolute;left:0;right:0;overflow:hidden}
+.face-back{transform:rotate(180deg)}
+.face-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+/* chart */
+.chart{display:flex;flex-direction:column;background:var(--paper);padding:calc(var(--k)*30mm) calc(var(--k)*26mm) calc(var(--k)*22mm);font-size:calc(var(--k)*12.5pt)}
+.ch-frame{position:absolute;pointer-events:none}
+.ch-head{flex:none;text-align:center;position:relative}
+.ch-kicker{font-family:var(--f-label);font-size:1.05em;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.ch-title{font-family:var(--f-display);font-weight:400;font-size:5.4em;line-height:1.02;margin:.12em 0 .06em;text-wrap:balance}
+.ch-sub{font-size:1.5em;font-style:italic;color:var(--muted)}
+.ch-head .orn{margin:.9em 0 .2em}
+.ch-head .orn svg{width:calc(var(--k)*110mm)}
+.ch-note{margin-top:.5em;font-size:1.15em;color:var(--muted)}
+.ch-label{font-family:var(--f-label);font-size:1em;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);text-align:center;display:flex;align-items:center;gap:1.2em}
+.ch-label::before,.ch-label::after{content:"";flex:1;height:0;border-top:.25mm solid var(--line)}
+.ch-plan{flex:none;height:calc(var(--ph) * var(--plan-share,.3));margin-top:1.6em;display:flex;flex-direction:column;gap:.8em}
+.ch-plan svg{flex:1;min-height:0;width:100%}
+.ch-find{margin:1.6em 0 1em;flex:none}
+.ch-index{flex:1 1 auto;min-height:0;overflow:hidden;--fbase:1em}
+.ch-cols{column-count:var(--cols,4);column-gap:2.4em;column-rule:.2mm solid var(--line)}
+.ix-group{margin-bottom:.7em}
+.ix-letter{font-family:var(--f-display);font-size:1.9em;line-height:1.1;color:var(--accent);break-after:avoid;margin-bottom:.1em}
+.ix-list{list-style:none}
+.ix-list li{display:flex;align-items:baseline;gap:.35em;line-height:1.48;break-inside:avoid}
+.ix-name{flex:0 1 auto;min-width:0}
+.ix-dots{flex:1 1 1em;min-width:.8em;border-bottom:.3mm dotted var(--muted);opacity:.7;transform:translateY(-.28em)}
+.ix-table{flex:none;font-family:var(--f-label);font-variant-numeric:tabular-nums lining-nums;font-weight:600;color:var(--accent)}
+/* fp: floor plan */
+.fp-room{fill:var(--plan-floor,transparent);stroke:var(--plan-wall,var(--ink));stroke-width:9}
+.fp-top{fill:var(--plan-table,var(--paper));stroke:var(--plan-edge,var(--ink));stroke-width:5}
+.fp-chair{fill:var(--plan-chair,var(--accent));stroke:none}
+.fp-chair-open{fill:none;stroke:var(--plan-chair,var(--accent));stroke-width:3;stroke-dasharray:6 5}
+.fp-num{fill:var(--plan-ink,var(--ink));font-family:var(--f-display)}
+.fp-num-inline{font-family:var(--f-label)}
+.fp-name{fill:var(--plan-ink,var(--ink));font-family:var(--f-label);letter-spacing:.04em}
+.fp-feature rect{fill:var(--plan-feature,rgba(0,0,0,.04));stroke:var(--plan-edge,var(--ink));stroke-width:3;stroke-dasharray:14 8}
+.fp-feature .fp-feature-tag{fill:var(--paper);stroke:none}
+.fp-feature-label{fill:var(--muted);font-family:var(--f-label);letter-spacing:.12em}
+.fp-check-a{fill:var(--paper)}.fp-check-b{fill:var(--plan-feature-2,rgba(0,0,0,.08))}
+.fp-hatch-a{fill:var(--paper)}.fp-hatch-b{stroke:var(--plan-feature-2,rgba(0,0,0,.12));stroke-width:6}
+.fp-scale line{stroke:var(--muted);stroke-width:4}.fp-scale text{fill:var(--muted);font-family:var(--f-label)}
+/* sheets of cards */
+.sheet{display:flex;align-items:center;justify-content:center}
+.tents{display:flex;flex-direction:column;gap:14mm}
+.tent{position:relative;width:150mm;height:120mm;background:var(--card,var(--paper));color:var(--card-ink,var(--ink))}
+.tent .face{height:60mm}
+.tent .face-back{top:0}.tent .face-front{bottom:0}
+.tent::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:.25mm dashed var(--fold,rgba(0,0,0,.25))}
+.fold-tag{position:absolute;top:50%;left:calc(100% + 3mm);transform:translateY(-50%);font:7pt/1 system-ui,sans-serif;color:#8a8a8a;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.crop{position:absolute;width:5mm;height:5mm;border-color:#9a9a9a;border-style:solid;border-width:0}
+.c-tl{top:-6mm;left:-6mm;border-right-width:.2mm;border-bottom-width:.2mm}
+.c-tr{top:-6mm;right:-6mm;border-left-width:.2mm;border-bottom-width:.2mm}
+.c-bl{bottom:-6mm;left:-6mm;border-right-width:.2mm;border-top-width:.2mm}
+.c-br{bottom:-6mm;right:-6mm;border-left-width:.2mm;border-top-width:.2mm}
+.pc{padding:7mm 9mm 6mm;gap:1.6mm}
+.pc .orn svg{width:34mm}
+.pc-name{--fbase:30pt;width:100%;line-height:1.25;font-family:var(--f-name)}
+.pc-table{font-family:var(--f-label);font-size:8pt;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.escorts{display:grid;grid-template-columns:repeat(2,85mm);grid-auto-rows:48mm;gap:4mm 6mm;align-content:center}
+.escort{position:relative;background:var(--card,var(--paper));color:var(--card-ink,var(--ink));outline:.2mm solid var(--cut,rgba(0,0,0,.14));overflow:hidden}
+.es{padding:5mm 6mm;gap:1mm}
+.es-name{--fbase:19pt;width:100%;line-height:1.3;font-family:var(--f-name)}
+.es-table{font-family:var(--f-label);font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:flex;align-items:baseline;gap:.6em}
+.es-num{font-family:var(--f-display);font-size:2.3em;letter-spacing:0;color:var(--card-ink,var(--ink))}
+.es-tname{font-size:8.5pt;font-style:italic;color:var(--muted)}
+.tn{background:var(--paper)}
+.tn .face{height:50%}
+.tn .face-back{top:0}.tn .face-front{bottom:0}
+.tn::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:.25mm dashed var(--fold,rgba(0,0,0,.25))}
+.tn-in{gap:2mm;padding:16mm}
+.tn-label{font-family:var(--f-label);font-size:13pt;letter-spacing:.42em;text-transform:uppercase;color:var(--accent)}
+.tn-num{font-family:var(--f-display);font-size:118pt;line-height:.92;font-variant-numeric:lining-nums}
+.tn-name{--fbase:24pt;width:100%;font-family:var(--f-name);line-height:1.3}
+.tn .orn svg{width:46mm}
+/* caterer: flowing pages */
+.flow{width:var(--pw);min-height:var(--ph);background:#fff;color:#1d1d1d;padding:16mm 16mm 18mm;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18);font-family:var(--f-text);font-size:9.5pt;line-height:1.4;overflow-wrap:anywhere}
+.ct-kicker{font-family:var(--f-label);font-size:8pt;letter-spacing:.26em;text-transform:uppercase;color:var(--work-accent,var(--accent))}
+.ct-title{font-family:var(--f-display);font-weight:400;font-size:24pt;line-height:1.1;margin:.15em 0 .1em;color:#111}
+.ct-meta{color:#555}
+.ct-sum{display:grid;grid-template-columns:repeat(3,1fr) 2.4fr;gap:3mm;margin:7mm 0 8mm;align-items:start}
+.ct-box{border:.3mm solid #cfcfcf;padding:3mm 3.5mm;break-inside:avoid}
+.ct-box strong{display:block;font-family:var(--f-display);font-weight:400;font-size:22pt;line-height:1;color:#111;font-variant-numeric:lining-nums tabular-nums}
+.ct-box>span{font-family:var(--f-label);font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:#666}
+.ct-diets{list-style:none;display:grid;grid-template-columns:1fr auto;gap:.5mm 4mm;margin-top:1.5mm;font-size:8.5pt}
+.ct-diets li{display:contents}
+.ct-diets em{font-style:normal;font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
+.ct-table{break-inside:avoid;margin-bottom:6mm}
+.ct-table h2{display:flex;align-items:baseline;justify-content:space-between;gap:4mm;font-family:var(--f-display);font-weight:400;font-size:14pt;border-bottom:.5mm solid var(--work-accent,var(--accent));padding-bottom:1mm;margin-bottom:1mm;color:#111}
+.ct-table h2 small{font-family:var(--f-label);font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:#666;white-space:nowrap}
+.ct-table table{width:100%;border-collapse:collapse}
+.ct-table th{font-family:var(--f-label);font-weight:600;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:#777;text-align:start;padding:1.2mm 2mm}
+.ct-table td{padding:1.3mm 2mm;border-bottom:.2mm solid #e4e4e4;vertical-align:top}
+.ct-table td:first-child{width:52%}
+.ct-diet{background:var(--work-tint,#f4f1e8);font-weight:600}
+.ct-kid{display:inline-block;margin-inline-start:2mm;padding:0 1.6mm;border:.25mm solid #999;border-radius:2mm;font-family:var(--f-label);font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:#555;vertical-align:.15em}
+.ct-none{color:#9a9a9a}
+@media print{
+  html,body{width:var(--pw)}
+  body{background:none;padding:0;min-height:0}
+  .doc{display:block}
+  .page{box-shadow:none;break-after:page}
+  .page:last-child{break-after:auto}
+  .flow{box-shadow:none;padding:0;min-height:0;width:auto}
+}
+/* preview */
+.pv{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start}
+.pv-fig{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pv-fig figcaption{font:500 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222}
+.pv-fig figcaption span{color:#5f6368;font-weight:400}
+.pv-fig .doc{gap:18px}
+.pv-chart{zoom:.3}
+.pv-card{zoom:.62}
+
+
+.theme-kraft{--paper:#c39d73;--ink:#2a1d13;--muted:#4b3524;--accent:#24402f;--line:rgba(42,29,19,.35);--card:#c39d73;--card-ink:#2a1d13;--fold:rgba(42,29,19,.35);--cut:rgba(42,29,19,.25);
+  --plan-table:rgba(255,250,241,.86);--plan-edge:#2a1d13;--plan-chair:#2a1d13;--plan-wall:#2a1d13;--plan-feature:rgba(255,250,241,.28);--plan-feature-2:rgba(42,29,19,.16);
+  --f-display:"Caveat","Bitter","Noto Serif","Noto Naskh Arabic","Geeza Pro","Noto Serif Hebrew","Noto Serif JP","Hiragino Mincho ProN","Noto Serif KR","Noto Serif Devanagari","Noto Serif Thai",cursive;--f-name:"Caveat","Bitter","Noto Serif","Noto Naskh Arabic","Geeza Pro","Noto Serif Hebrew","Noto Serif JP","Hiragino Mincho ProN","Noto Serif KR","Noto Serif Devanagari","Noto Serif Thai",cursive;
+  --f-text:"Bitter","Rockwell",Georgia,"Noto Serif","Noto Naskh Arabic","Geeza Pro","Noto Serif Hebrew","Noto Serif JP","Hiragino Mincho ProN","Noto Serif KR","Noto Serif Devanagari","Noto Serif Thai",serif;--f-label:"Special Elite","Courier New","Noto Serif","Noto Naskh Arabic","Geeza Pro","Noto Serif Hebrew","Noto Serif JP","Hiragino Mincho ProN","Noto Serif KR","Noto Serif Devanagari","Noto Serif Thai",monospace;
+  --work-accent:#24402f;--work-tint:#f1e6d6}
+.theme-kraft .chart,.theme-kraft .tent,.theme-kraft .escort,.theme-kraft .tn{background-color:#c39d73;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .21 0 0 0 0 .1 0 0 0 .42 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),repeating-linear-gradient(97deg,rgba(255,255,255,.035) 0 1px,transparent 1px 7px)}
+.theme-kraft .ch-frame{inset:calc(var(--k)*10mm);border:calc(var(--k)*.9mm) dashed rgba(255,250,241,.9);border-radius:calc(var(--k)*3mm)}
+.theme-kraft .ch-kicker{letter-spacing:.2em;color:#2a1d13}
+.theme-kraft .ch-title{font-weight:700;font-size:7.4em;line-height:.95;transform:rotate(-1.5deg);margin:.1em 0 .05em}
+.theme-kraft .ch-sub{font-family:"Caveat",cursive;font-style:normal;font-size:2.3em;color:#24402f}
+.theme-kraft .orn{color:#fffaf1}
+.theme-kraft .ch-note{font-style:italic}
+.theme-kraft .ch-label{color:#2a1d13;letter-spacing:.24em}
+.theme-kraft .ch-label::before,.theme-kraft .ch-label::after{border-top:calc(var(--k)*.6mm) dashed rgba(255,250,241,.9)}
+.theme-kraft .ix-letter{font-weight:700;font-size:2.6em;line-height:.9;color:#24402f}
+.theme-kraft .ix-list li{font-size:1.02em}
+.theme-kraft .ix-dots{border-bottom-color:#2a1d13;opacity:.45}
+.theme-kraft .ix-table{font-family:"Special Elite",monospace;font-weight:400;color:#2a1d13;background:#fffaf1;padding:0 .35em;border-radius:.15em}
+.theme-kraft .ch-cols{column-rule:calc(var(--k)*.3mm) dashed rgba(42,29,19,.35)}
+.theme-kraft .fp-num{font-family:"Caveat",cursive;font-weight:700}
+.theme-kraft .fp-name,.theme-kraft .fp-feature-label{font-family:"Special Elite",monospace}
+.theme-kraft .fp-feature .fp-feature-tag{fill:#fffaf1}
+.theme-kraft .face-in::before{content:"";position:absolute;inset:3mm;border:.45mm dashed rgba(255,250,241,.9);border-radius:1.5mm;pointer-events:none}
+.theme-kraft .pc-name{--fbase:36pt;font-weight:700;line-height:1.1}
+.theme-kraft .pc-table{color:#2a1d13;background:#fffaf1;padding:1mm 2.4mm .6mm;letter-spacing:.16em}
+.theme-kraft .es-name{--fbase:25pt;font-weight:700;line-height:1.1}
+.theme-kraft .es-table{color:#2a1d13}
+.theme-kraft .es-num{font-family:"Caveat",cursive;font-weight:700;font-size:2.8em;color:#24402f}
+.theme-kraft .es-tname{font-family:"Special Elite",monospace;font-style:normal;color:#2a1d13}
+.theme-kraft .tn-label{color:#2a1d13}
+.theme-kraft .tn-num{font-family:"Caveat",cursive;font-weight:700;font-size:150pt;line-height:.85;color:#2a1d13}
+.theme-kraft .tn-name{--fbase:34pt;font-weight:700;color:#24402f}
+.theme-kraft .ct-title{font-family:"Caveat",cursive;font-weight:700;font-size:30pt}
+
+</style>
+</head>
+<body class="kind-escort">
+<main class="doc theme-kraft doc-escort">
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Bola Adeyemi</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Femi Adeyemi</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Grace Adeyemi</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Kemi Adeyemi</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Tolu Adeyemi</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Noor Ahmed</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Omar Ahmed</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Erik Andersson</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Leo Andersson</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Maja Andersson</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Fatima Bakr</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Funmilayo Bello</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Tunde Bello</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Henrik Berg</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Marco Bianchi</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Aoife Brennan</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Liam Brennan</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Michael Chen</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Beatriz Costa</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Freja Dahl</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Rosa Delgado</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Yusuf Demir</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Thandiwe Dube</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Gustav Ekström</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Karin Ekström</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Nkechi Eze</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Uche Eze</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Mateo Ferreira</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Clara Fischer</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Noah Fischer</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Isabelle Fournier</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Inès Garnier</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Birgitta Holm</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Sven Holm</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ffion Hughes</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Megan Hughes</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Owen Hughes</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Haruka Ito</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Kenji Ito</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Alva Johansson</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Lisa Johansson</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Per Johansson</p><p class="es-table"><span>Table</span><span class="es-num">8</span></p><p class="es-tname" dir="ltr">Sage</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Simran Kaur</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Anna Kowalska</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Zofia Kowalska</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Piotr Kowalski</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Mette Larsen</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Rasmus Larsen</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Aisha Lawal</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Sara Lindberg</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Bo Lindgren</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ulla Lindgren</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Astrid Lindqvist</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ingrid Lindqvist</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Lars Lindqvist</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Tobias Lindqvist</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Vera Lindqvist</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Mattias Lund</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Sofia Marchetti</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Abena Mensah</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ama Mensah</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Kofi Mensah</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Kwame Mensah</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Daniel Mercer</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Camille Moreau</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Hugo Moreau</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">David Mwangi</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Wanjiru Mwangi</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Leila Nasser</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Jakub Novák</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Tereza Nováková</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ewa Nowak</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ifeoma Nwosu</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Kelechi Nwosu</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Oskar Nyberg</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Declan O&#39;Brien</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Siobhan O&#39;Brien</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Adaeze Okafor</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Amara Okafor</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Chiamaka Okafor</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Chidi Okafor</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Emeka Okafor</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ngozi Okafor</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Obinna Okafor</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Zainab Okafor</p><p class="es-table"><span>Table</span><span class="es-num">1</span></p><p class="es-tname" dir="ltr">Top table</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Amaka Okonkwo</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Chinedu Okonkwo</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Pablo Ortega</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Tomás Ortega</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Samuel Osei</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ivan Petrov</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Elena Petrova</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Nadia Rahman</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Arjun Raman</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Priya Raman</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Javier Ruiz</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Lucía Ruiz</p><p class="es-table"><span>Table</span><span class="es-num">2</span></p><p class="es-tname" dir="ltr">Olive</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Felix Schmidt</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Katrin Schmidt</p><p class="es-table"><span>Table</span><span class="es-num">10</span></p><p class="es-tname" dir="ltr">Willow</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ana Silva</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">João Silva</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Harpreet Singh</p><p class="es-table"><span>Table</span><span class="es-num">9</span></p><p class="es-tname" dir="ltr">Thyme</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Elsa Sjöberg</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Mikael Sjöberg</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Nils Sjöberg</p><p class="es-table"><span>Table</span><span class="es-num">3</span></p><p class="es-tname" dir="ltr">Fig</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Hiroshi Tanaka</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Bence Varga</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Réka Varga</p><p class="es-table"><span>Table</span><span class="es-num">11</span></p><p class="es-tname" dir="ltr">Hazel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Jonas Weber</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Lena Weber</p><p class="es-table"><span>Table</span><span class="es-num">5</span></p><p class="es-tname" dir="ltr">Laurel</p></div></article></div></section>
+<section class="page sheet"><div class="escorts"><article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Hannah Whitfield</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Tom Whitfield</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Elif Yılmaz</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Ελένη Παππά</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Дмитрий Волков</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">Мария Волкова</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="rtl">ليلى حداد</p><p class="es-table"><span>Table</span><span class="es-num">6</span></p><p class="es-tname" dir="ltr">Myrtle</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">김민준</p><p class="es-table"><span>Table</span><span class="es-num">12</span></p><p class="es-tname" dir="ltr">Linden</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">佐藤結衣</p><p class="es-table"><span>Table</span><span class="es-num">4</span></p><p class="es-tname" dir="ltr">Juniper</p></div></article>
+<article class="escort"><div class="face-in es"><p class="es-name fit fit-one" data-min="0.35" dir="ltr">陈静</p><p class="es-table"><span>Table</span><span class="es-num">7</span></p><p class="es-tname" dir="ltr">Rosemary</p></div></article></div></section>
+</main>
+<script>(function(){function over(e){return (!e.classList.contains('fit-one')&&e.scrollHeight>e.clientHeight+1)||e.scrollWidth>e.clientWidth+1}
+function one(e){var hi=parseFloat(e.getAttribute('data-max')||'1'),lo=parseFloat(e.getAttribute('data-min')||'0.4');e.style.setProperty('--fs',String(hi));if(!over(e)){e.setAttribute('data-scale',String(hi));return true}
+for(var i=0;i<12;i++){var m=(lo+hi)/2;e.style.setProperty('--fs',String(m));if(over(e))hi=m;else lo=m}var s=Math.floor(lo*1000)/1000;e.style.setProperty('--fs',String(s));e.setAttribute('data-scale',String(s));return !over(e)}
+function fit(){var bad=0,low=1;document.querySelectorAll('.fit').forEach(function(e){if(!one(e))bad++;if(e.hasAttribute('data-key'))low=Math.min(low,parseFloat(e.getAttribute('data-scale')))});var r=document.documentElement;r.setAttribute('data-fit',bad?'overflow':'ok');r.setAttribute('data-scale',String(low))}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit)})();</script>
+</body>
+</html>

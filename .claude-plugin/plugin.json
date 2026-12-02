@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "seating-md",
+  "displayName": "Seating",
+  "version": "0.1.0",
+  "description": "Give your agent the guest list, get a seating chart for the wall and a place card for every guest. Seats guests by household and rules, then prints a chart poster with a floor plan, place cards, escort cards, table numbers and a caterer's list in five themes. Install: /plugin marketplace add isatimur/seating-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/seating-md/",
+  "repository": "https://github.com/isatimur/seating-md",
+  "license": "MIT",
+  "keywords": ["seating-chart", "place-cards", "wedding", "event", "print", "agent-skill", "claude-code", "claude-skill"]
+}

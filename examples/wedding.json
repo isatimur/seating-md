@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/seating-md/main/schema/seating-md.schema.json",
+  "title": "Amara & Tobias",
+  "subtitle": "are married today",
+  "date": "Saturday 12 June 2027",
+  "venue": "Hollowmere Barn",
+  "note": "Find your name, then your table. The dancing starts at nine.",
+  "theme": "classic",
+  "poster": "a2",
+  "paper": "a4",
+  "lang": "en",
+  "assign": true,
+  "room": { "width": 32, "depth": 22 },
+  "tables": [
+    { "number": 1, "name": "Top table", "shape": "long", "seats": 10, "x": 16, "y": 2.6 },
+    { "number": 2, "name": "Olive", "shape": "round", "seats": 10, "x": 3.4, "y": 8.4 },
+    { "number": 3, "name": "Fig", "shape": "round", "seats": 10, "x": 8.2, "y": 8.4 },
+    { "number": 4, "name": "Juniper", "shape": "round", "seats": 10, "x": 3.4, "y": 13.2 },
+    { "number": 5, "name": "Laurel", "shape": "round", "seats": 10, "x": 8.2, "y": 13.2 },
+    { "number": 6, "name": "Myrtle", "shape": "round", "seats": 10, "x": 3.4, "y": 18 },
+    { "number": 7, "name": "Rosemary", "shape": "round", "seats": 10, "x": 8.2, "y": 18 },
+    { "number": 8, "name": "Sage", "shape": "round", "seats": 10, "x": 23.8, "y": 8.4 },
+    { "number": 9, "name": "Thyme", "shape": "round", "seats": 10, "x": 28.6, "y": 8.4 },
+    { "number": 10, "name": "Willow", "shape": "round", "seats": 10, "x": 23.8, "y": 13.2 },
+    { "number": 11, "name": "Hazel", "shape": "round", "seats": 10, "x": 28.6, "y": 13.2 },
+    { "number": 12, "name": "Linden", "shape": "round", "seats": 10, "x": 23.8, "y": 18 },
+    { "number": 13, "name": "Rowan", "shape": "round", "seats": 10, "x": 28.6, "y": 18 }
+  ],
+  "features": [
+    { "label": "Dance floor", "kind": "dance", "x": 12.5, "y": 6, "w": 7, "h": 6.5 },
+    { "label": "Band", "kind": "stage", "x": 1, "y": 1, "w": 5.5, "h": 3 },
+    { "label": "Bar", "kind": "bar", "x": 25.5, "y": 1, "w": 5.5, "h": 2.2 },
+    { "label": "Cake", "kind": "other", "x": 14.5, "y": 15, "w": 3, "h": 2 },
+    { "label": "Entrance", "kind": "door", "x": 13.5, "y": 20.8, "w": 5, "h": 1.2 }
+  ],
+  "rules": {
+    "together": [
+      ["Isabelle Fournier", "Marco Bianchi"],
+      ["Thandiwe Dube", "Samuel Osei"],
+      ["Rosa Delgado", "Beatriz Costa", "Tomás Ortega"]
+    ],
+    "apart": [
+      ["Declan O'Brien", "Liam Brennan"],
+      ["Yusuf Demir", "Elif Yılmaz"]
+    ]
+  },
+  "guests": "wedding.csv"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "seating-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Give your agent the guest list, get a seating chart for the wall and a place card for every guest. Install via /plugin marketplace add isatimur/seating-md or npx skills add isatimur/seating-md.",
+  "plugins": [
+    {
+      "name": "seating-md",
+      "source": "./",
+      "description": "seating-md skill: guest list CSV → auto-assign → theme previews → seating chart poster, place cards, escort cards, table numbers and a caterer's list.",
+      "homepage": "https://isatimur.github.io/seating-md/",
+      "license": "MIT",
+      "keywords": ["seating-chart", "place-cards", "wedding", "event", "print", "agent-skill"]
+    }
+  ]
+}

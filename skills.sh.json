@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Seating",
+      "description": "Give your agent the guest list, get a seating chart for the wall and a place card for every guest.",
+      "skills": ["seating-md"]
+    }
+  ]
+}

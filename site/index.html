@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seating · A guest list in, a seating chart and place cards out</title>
+<meta name="description" content="Give your agent the guest list, get a seating chart for the wall and a place card for every guest. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/seating-md/">
+<meta name="theme-color" content="#14223b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seating">
+<meta property="og:description" content="Give your agent the guest list, get a seating chart for the wall and a place card for every guest.">
+<meta property="og:url" content="https://isatimur.github.io/seating-md/">
+<meta property="og:image" content="https://isatimur.github.io/seating-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Seating: a wedding seating chart poster with a floor plan, and a gold-on-black place card.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./" aria-label="seating-md home"><span class="mark" aria-hidden="true"></span>seating-md</a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/isatimur/seating-md">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Seating · an open-source agent skill</p>
+        <h1>Give your agent the guest list. Get a seating chart for the wall and a place card for every guest.</h1>
+        <p class="lede">Weddings, dinners, birthdays, galas, reunions. Your agent seats the guests who have no table yet, keeps families together, and prints everything in one style.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/wedding-chart.html">Open a real chart</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <a class="poster" href="examples/wedding-chart.html"><img src="shots/chart-classic.jpg" width="985" height="1393" alt="A wedding seating chart in the classic theme: script title, a floor plan with thirteen tables, and 120 guests listed A to Z with their table numbers"></a>
+        <a class="tent tent-a" href="examples/wedding-cards-gala.html"><img src="shots/card-gala.jpg" width="909" height="363" alt="A place card in the gala theme: the name Bola Adeyemi in ivory italics on black, with a gold frame and Table 6"></a>
+        <a class="tent tent-b" href="examples/wedding-escort-garden.html"><img src="shots/escort-garden.jpg" width="515" height="291" alt="An escort card in the garden theme: Bola Adeyemi, table 6, Myrtle"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="outputs" aria-labelledby="outputs-title">
+    <div class="wrap">
+      <h2 id="outputs-title" class="kicker">One guest list, five print files</h2>
+      <ol class="strip">
+        <li><a href="examples/wedding-chart.html"><img src="shots/ex-wedding.jpg" width="794" height="1123" loading="lazy" alt="Seating chart poster with floor plan and guest list"></a><b>Seating chart</b><span>A2, A3 or 24 × 36 in. Floor plan and an A–Z list.</span></li>
+        <li><a href="examples/wedding-cards.html"><img src="shots/card-classic.jpg" width="909" height="363" loading="lazy" alt="Classic place card with the guest name in copperplate script"></a><b>Place cards</b><span>Tent cards, two per sheet. Upright on both faces when folded.</span></li>
+        <li><a href="examples/wedding-escort.html"><img src="shots/escort-kraft.jpg" width="515" height="291" loading="lazy" alt="Kraft escort card with a handwritten name and table 6"></a><b>Escort cards</b><span>Ten per sheet, A–Z, for the welcome table.</span></li>
+        <li><a href="examples/charity-gala-numbers.html"><img src="shots/number.jpg" width="715" height="1011" loading="lazy" alt="Gala table number tent: a large gold numeral 1 and the name Aurora"></a><b>Table numbers</b><span>One tent per table, one per sheet.</span></li>
+        <li><a href="examples/wedding-caterer.html"><img src="shots/caterer.jpg" width="715" height="1011" loading="lazy" alt="Caterer's list: totals, dietary counts, and each table's guests with their notes"></a><b>Caterer’s list</b><span>By table, with dietary notes and children marked.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="how" class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Hand over the list</h3>
+          <p>A spreadsheet of guests: name, table, household, dietary note, child. Leave the table empty for anyone you have not placed. Add the tables and, if you like, where they stand in the room.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Your agent seats the rest</h3>
+          <p>Households stay at one table. “Together” and “apart” pairs hold. No table overfills. If no plan works, it tells you why in plain words, and never guesses.</p>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Pick a style and print</h3>
+          <p>You see three themes side by side and choose one. Out come the chart, the cards and the caterer’s list as HTML files, ready to print or save as PDF.</p>
+        </li>
+      </ol>
+      <figure class="ask">
+        <blockquote>“Here’s our guest list. Seat the empty ones, keep the Mensahs together, and keep Declan away from Liam. Classic style, A2 poster.”</blockquote>
+        <figcaption>What you might say to your agent</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="themes" class="themes-sec" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes</h2>
+      <p class="section-lede">Each theme has its own type, its own ornament and its own floor plan. Every image here is real output from the engine: the same 120-guest wedding in each style.</p>
+      <div class="themes">
+        <figure class="theme">
+          <a href="examples/wedding-chart-classic.html"><img src="shots/chart-classic.jpg" width="985" height="1393" loading="lazy" alt="Classic theme chart: navy copperplate script, gold double rules"></a>
+          <img class="theme-card" src="shots/card-classic.jpg" width="909" height="363" loading="lazy" alt="Classic theme place card">
+          <figcaption><b>classic</b> Copperplate script, navy ink, antique gold rules.</figcaption>
+        </figure>
+        <figure class="theme">
+          <a href="examples/wedding-chart-kraft.html"><img src="shots/chart-kraft.jpg" width="985" height="1393" loading="lazy" alt="Kraft theme chart: handwritten title on brown kraft paper with white stitched borders"></a>
+          <img class="theme-card" src="shots/card-kraft.jpg" width="909" height="363" loading="lazy" alt="Kraft theme place card">
+          <figcaption><b>kraft</b> Brown paper, handwritten names, stamp labels.</figcaption>
+        </figure>
+        <figure class="theme">
+          <a href="examples/wedding-chart-mono.html"><img src="shots/chart-mono.jpg" width="985" height="1393" loading="lazy" alt="Mono theme chart: black Didone italics, flush left, black tables on the plan"></a>
+          <img class="theme-card" src="shots/card-mono.jpg" width="909" height="363" loading="lazy" alt="Mono theme place card">
+          <figcaption><b>mono</b> High-contrast Didone, black bars, flush left.</figcaption>
+        </figure>
+        <figure class="theme">
+          <a href="examples/wedding-chart-garden.html"><img src="shots/chart-garden.jpg" width="985" height="1393" loading="lazy" alt="Garden theme chart: soft green italics inside an arched frame, rose-coloured chairs"></a>
+          <img class="theme-card" src="shots/card-garden.jpg" width="909" height="363" loading="lazy" alt="Garden theme place card">
+          <figcaption><b>garden</b> Soft italics, sage leaves, a garden arch.</figcaption>
+        </figure>
+        <figure class="theme">
+          <a href="examples/wedding-chart-gala.html"><img src="shots/chart-gala.jpg" width="985" height="1393" loading="lazy" alt="Gala theme chart: gold Roman capitals on black, an art-deco sunburst"></a>
+          <img class="theme-card" src="shots/card-gala.jpg" width="909" height="363" loading="lazy" alt="Gala theme place card">
+          <figcaption><b>gala</b> Gold foil capitals on black, art-deco fan.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" class="examples-sec" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Examples</h2>
+      <p class="section-lede">Five invented events, each in its own theme. Open any file and print it.</p>
+      <ul class="examples">
+        <li>
+          <a class="ex-shot" href="examples/wedding-chart.html"><img src="shots/ex-wedding.jpg" width="794" height="1123" loading="lazy" alt="Wedding chart for Amara and Tobias, classic theme"></a>
+          <h3>Wedding, 120 guests</h3>
+          <p>Thirteen tables, a dance floor and a band. Eighty guests seated by the engine. Names in Latin, Greek, Cyrillic, Arabic, Japanese, Chinese and Korean.</p>
+          <p class="links"><a href="examples/wedding-chart.html">chart</a> <a href="examples/wedding-cards.html">place cards</a> <a href="examples/wedding-escort.html">escort</a> <a href="examples/wedding-numbers.html">numbers</a> <a href="examples/wedding-caterer.html">caterer</a></p>
+        </li>
+        <li>
+          <a class="ex-shot" href="examples/company-dinner-chart.html"><img src="shots/ex-company-dinner.jpg" width="1152" height="1728" loading="lazy" alt="Company dinner chart, mono theme, on a 24 by 36 inch poster"></a>
+          <h3>Company dinner, 48 guests</h3>
+          <p>Six long tables, teams kept together, US Letter cards and a 24 × 36 in poster. No positions given: the plan lays the tables out itself.</p>
+          <p class="links"><a href="examples/company-dinner-chart.html">chart</a> <a href="examples/company-dinner-cards.html">place cards</a> <a href="examples/company-dinner-escort.html">escort</a> <a href="examples/company-dinner-numbers.html">numbers</a> <a href="examples/company-dinner-caterer.html">caterer</a></p>
+        </li>
+        <li>
+          <a class="ex-shot" href="examples/sixtieth-birthday-chart.html"><img src="shots/ex-sixtieth-birthday.jpg" width="562" height="794" loading="lazy" alt="Sixtieth birthday chart in Spanish, kraft theme"></a>
+          <h3>A 60th birthday, in Spanish</h3>
+          <p>Thirty-six guests on an A3 poster. The guest list has Spanish column names, and every printed word is in Spanish.</p>
+          <p class="links"><a href="examples/sixtieth-birthday-chart.html">chart</a> <a href="examples/sixtieth-birthday-cards.html">place cards</a> <a href="examples/sixtieth-birthday-escort.html">escort</a> <a href="examples/sixtieth-birthday-numbers.html">numbers</a> <a href="examples/sixtieth-birthday-caterer.html">caterer</a></p>
+        </li>
+        <li>
+          <a class="ex-shot" href="examples/charity-gala-chart.html"><img src="shots/ex-charity-gala.jpg" width="794" height="1123" loading="lazy" alt="Charity gala chart, gala theme, gold on black"></a>
+          <h3>Charity gala, 80 guests</h3>
+          <p>Eight round tables named after stars, a stage and an auction corner. Hebrew, Arabic and Japanese names sit beside English ones.</p>
+          <p class="links"><a href="examples/charity-gala-chart.html">chart</a> <a href="examples/charity-gala-cards.html">place cards</a> <a href="examples/charity-gala-escort.html">escort</a> <a href="examples/charity-gala-numbers.html">numbers</a> <a href="examples/charity-gala-caterer.html">caterer</a></p>
+        </li>
+        <li>
+          <a class="ex-shot" href="examples/family-reunion-chart.html"><img src="shots/ex-family-reunion.jpg" width="794" height="1123" loading="lazy" alt="Family reunion chart in Arabic, right to left, garden theme"></a>
+          <h3>Family reunion, in Arabic</h3>
+          <p>Three generations at four tables. The whole set reads right to left, with Arabic labels and Arabic column names in the guest list.</p>
+          <p class="links"><a href="examples/family-reunion-chart.html">chart</a> <a href="examples/family-reunion-cards.html">place cards</a> <a href="examples/family-reunion-escort.html">escort</a> <a href="examples/family-reunion-numbers.html">numbers</a> <a href="examples/family-reunion-caterer.html">caterer</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="install-sec" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div class="box">
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/seating-md
+/plugin install seating-md@seating-md</code></pre>
+        </div>
+        <div class="box">
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/seating-md</code></pre>
+        </div>
+        <div class="box">
+          <h3>Command line</h3>
+          <pre><code>npx github:isatimur/seating-md render party.json --assign</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Playwright is optional, for PDF export.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="wordmark"><span class="mark" aria-hidden="true"></span>seating-md</p>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/seating-md">Source on GitHub</a>. All events and names on this page are invented.</p>
+    <p>More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

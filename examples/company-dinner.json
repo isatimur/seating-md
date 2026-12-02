@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/seating-md/main/schema/seating-md.schema.json",
+  "title": "Halden & Wyre Annual Dinner",
+  "subtitle": "Ten years of building bridges",
+  "date": "Friday 3 December 2027",
+  "venue": "The Foundry Hall, Example City",
+  "note": "Teams sit together. Awards at 8:30 pm.",
+  "theme": "mono",
+  "poster": "24x36",
+  "paper": "letter",
+  "lang": "en-US",
+  "assign": true,
+  "tables": [
+    { "number": 1, "name": "Steel", "shape": "rect", "seats": 8 },
+    { "number": 2, "name": "Timber", "shape": "rect", "seats": 8 },
+    { "number": 3, "name": "Glass", "shape": "rect", "seats": 8 },
+    { "number": 4, "name": "Stone", "shape": "rect", "seats": 8 },
+    { "number": 5, "name": "Copper", "shape": "rect", "seats": 8 },
+    { "number": 6, "name": "Concrete", "shape": "rect", "seats": 8 }
+  ],
+  "rules": {
+    "apart": [["Gordon Pike", "Renata Kowal"]]
+  },
+  "guests": "company-dinner.csv"
+}

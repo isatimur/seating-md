@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/seating-md/main/schema/seating-md.schema.json",
+  "title": "Mercedes cumple 60",
+  "subtitle": "Una noche entre amigos y familia",
+  "date": "Sábado 9 de octubre de 2027",
+  "venue": "Finca Los Almendros",
+  "note": "Busca tu nombre y tu mesa. La tarta sale a las once.",
+  "theme": "kraft",
+  "poster": "a3",
+  "paper": "a4",
+  "lang": "es",
+  "sortBy": "first",
+  "room": { "width": 18, "depth": 13 },
+  "tables": [
+    { "number": 1, "name": "Familia", "shape": "long", "seats": 8, "x": 9, "y": 1.8 },
+    { "number": 2, "name": "Almendro", "shape": "round", "seats": 8, "x": 3.2, "y": 6 },
+    { "number": 3, "name": "Olivo", "shape": "round", "seats": 8, "x": 14.8, "y": 6 },
+    { "number": 4, "name": "Naranjo", "shape": "round", "seats": 8, "x": 3.2, "y": 10.4 },
+    { "number": 5, "name": "Limonero", "shape": "round", "seats": 8, "x": 14.8, "y": 10.4 }
+  ],
+  "features": [
+    { "label": "Pista de baile", "kind": "dance", "x": 6.5, "y": 5, "w": 5, "h": 4.5 },
+    { "label": "Tarta", "kind": "other", "x": 7.8, "y": 10.6, "w": 2.4, "h": 1.4 },
+    { "label": "Barra", "kind": "bar", "x": 15, "y": 0.6, "w": 2.6, "h": 1.6 }
+  ],
+  "rules": {
+    "together": [["Lola Marín", "Inés Marín"]]
+  },
+  "guests": "sixtieth-birthday.csv"
+}

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-fit="pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لمّ شمل عائلة الحداد · seating chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&amp;family=Karla:wght@400;500;700&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;display=swap">
+<style>
+@page{size:420mm 594mm;margin:0}
+:root{--pw:420mm;--ph:594mm}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;-webkit-text-size-adjust:100%}
+body{background:#d8d5cf;min-height:100vh;padding:40px 16px}
+.doc{display:flex;flex-direction:column;align-items:center;gap:36px;color:var(--ink);font-family:var(--f-text)}
+.page{position:relative;flex:none;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--sheet,#fff);box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18);overflow-wrap:anywhere}
+.fit{font-size:calc(var(--fbase,1em) * var(--fs,1))}
+.fit-one{white-space:nowrap;overflow:hidden;overflow-wrap:normal}
+.orn{display:flex;justify-content:center;color:var(--accent)}
+.orn svg{display:block;height:auto}
+.face{position:absolute;left:0;right:0;overflow:hidden}
+.face-back{transform:rotate(180deg)}
+.face-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+/* chart */
+.chart{display:flex;flex-direction:column;background:var(--paper);padding:calc(var(--k)*30mm) calc(var(--k)*26mm) calc(var(--k)*22mm);font-size:calc(var(--k)*12.5pt)}
+.ch-frame{position:absolute;pointer-events:none}
+.ch-head{flex:none;text-align:center;position:relative}
+.ch-kicker{font-family:var(--f-label);font-size:1.05em;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.ch-title{font-family:var(--f-display);font-weight:400;font-size:5.4em;line-height:1.02;margin:.12em 0 .06em;text-wrap:balance}
+.ch-sub{font-size:1.5em;font-style:italic;color:var(--muted)}
+.ch-head .orn{margin:.9em 0 .2em}
+.ch-head .orn svg{width:calc(var(--k)*110mm)}
+.ch-note{margin-top:.5em;font-size:1.15em;color:var(--muted)}
+.ch-label{font-family:var(--f-label);font-size:1em;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);text-align:center;display:flex;align-items:center;gap:1.2em}
+.ch-label::before,.ch-label::after{content:"";flex:1;height:0;border-top:.25mm solid var(--line)}
+.ch-plan{flex:none;height:calc(var(--ph) * var(--plan-share,.3));margin-top:1.6em;display:flex;flex-direction:column;gap:.8em}
+.ch-plan svg{flex:1;min-height:0;width:100%}
+.ch-find{margin:1.6em 0 1em;flex:none}
+.ch-index{flex:1 1 auto;min-height:0;overflow:hidden;--fbase:1em}
+.ch-cols{column-count:var(--cols,4);column-gap:2.4em;column-rule:.2mm solid var(--line)}
+.ix-group{margin-bottom:.7em}
+.ix-letter{font-family:var(--f-display);font-size:1.9em;line-height:1.1;color:var(--accent);break-after:avoid;margin-bottom:.1em}
+.ix-list{list-style:none}
+.ix-list li{display:flex;align-items:baseline;gap:.35em;line-height:1.48;break-inside:avoid}
+.ix-name{flex:0 1 auto;min-width:0}
+.ix-dots{flex:1 1 1em;min-width:.8em;border-bottom:.3mm dotted var(--muted);opacity:.7;transform:translateY(-.28em)}
+.ix-table{flex:none;font-family:var(--f-label);font-variant-numeric:tabular-nums lining-nums;font-weight:600;color:var(--accent)}
+/* fp: floor plan */
+.fp-room{fill:var(--plan-floor,transparent);stroke:var(--plan-wall,var(--ink));stroke-width:9}
+.fp-top{fill:var(--plan-table,var(--paper));stroke:var(--plan-edge,var(--ink));stroke-width:5}
+.fp-chair{fill:var(--plan-chair,var(--accent));stroke:none}
+.fp-chair-open{fill:none;stroke:var(--plan-chair,var(--accent));stroke-width:3;stroke-dasharray:6 5}
+.fp-num{fill:var(--plan-ink,var(--ink));font-family:var(--f-display)}
+.fp-num-inline{font-family:var(--f-label)}
+.fp-name{fill:var(--plan-ink,var(--ink));font-family:var(--f-label);letter-spacing:.04em}
+.fp-feature rect{fill:var(--plan-feature,rgba(0,0,0,.04));stroke:var(--plan-edge,var(--ink));stroke-width:3;stroke-dasharray:14 8}
+.fp-feature .fp-feature-tag{fill:var(--paper);stroke:none}
+.fp-feature-label{fill:var(--muted);font-family:var(--f-label);letter-spacing:.12em}
+.fp-check-a{fill:var(--paper)}.fp-check-b{fill:var(--plan-feature-2,rgba(0,0,0,.08))}
+.fp-hatch-a{fill:var(--paper)}.fp-hatch-b{stroke:var(--plan-feature-2,rgba(0,0,0,.12));stroke-width:6}
+.fp-scale line{stroke:var(--muted);stroke-width:4}.fp-scale text{fill:var(--muted);font-family:var(--f-label)}
+/* sheets of cards */
+.sheet{display:flex;align-items:center;justify-content:center}
+.tents{display:flex;flex-direction:column;gap:14mm}
+.tent{position:relative;width:150mm;height:120mm;background:var(--card,var(--paper));color:var(--card-ink,var(--ink))}
+.tent .face{height:60mm}
+.tent .face-back{top:0}.tent .face-front{bottom:0}
+.tent::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:.25mm dashed var(--fold,rgba(0,0,0,.25))}
+.fold-tag{position:absolute;top:50%;left:calc(100% + 3mm);transform:translateY(-50%);font:7pt/1 system-ui,sans-serif;color:#8a8a8a;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.crop{position:absolute;width:5mm;height:5mm;border-color:#9a9a9a;border-style:solid;border-width:0}
+.c-tl{top:-6mm;left:-6mm;border-right-width:.2mm;border-bottom-width:.2mm}
+.c-tr{top:-6mm;right:-6mm;border-left-width:.2mm;border-bottom-width:.2mm}
+.c-bl{bottom:-6mm;left:-6mm;border-right-width:.2mm;border-top-width:.2mm}
+.c-br{bottom:-6mm;right:-6mm;border-left-width:.2mm;border-top-width:.2mm}
+.pc{padding:7mm 9mm 6mm;gap:1.6mm}
+.pc .orn svg{width:34mm}
+.pc-name{--fbase:30pt;width:100%;line-height:1.25;font-family:var(--f-name)}
+.pc-table{font-family:var(--f-label);font-size:8pt;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.escorts{display:grid;grid-template-columns:repeat(2,85mm);grid-auto-rows:48mm;gap:4mm 6mm;align-content:center}
+.escort{position:relative;background:var(--card,var(--paper));color:var(--card-ink,var(--ink));outline:.2mm solid var(--cut,rgba(0,0,0,.14));overflow:hidden}
+.es{padding:5mm 6mm;gap:1mm}
+.es-name{--fbase:19pt;width:100%;line-height:1.3;font-family:var(--f-name)}
+.es-table{font-family:var(--f-label);font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);display:flex;align-items:baseline;gap:.6em}
+.es-num{font-family:var(--f-display);font-size:2.3em;letter-spacing:0;color:var(--card-ink,var(--ink))}
+.es-tname{font-size:8.5pt;font-style:italic;color:var(--muted)}
+.tn{background:var(--paper)}
+.tn .face{height:50%}
+.tn .face-back{top:0}.tn .face-front{bottom:0}
+.tn::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:.25mm dashed var(--fold,rgba(0,0,0,.25))}
+.tn-in{gap:2mm;padding:16mm}
+.tn-label{font-family:var(--f-label);font-size:13pt;letter-spacing:.42em;text-transform:uppercase;color:var(--accent)}
+.tn-num{font-family:var(--f-display);font-size:118pt;line-height:.92;font-variant-numeric:lining-nums}
+.tn-name{--fbase:24pt;width:100%;font-family:var(--f-name);line-height:1.3}
+.tn .orn svg{width:46mm}
+/* caterer: flowing pages */
+.flow{width:var(--pw);min-height:var(--ph);background:#fff;color:#1d1d1d;padding:16mm 16mm 18mm;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 44px rgba(0,0,0,.18);font-family:var(--f-text);font-size:9.5pt;line-height:1.4;overflow-wrap:anywhere}
+.ct-kicker{font-family:var(--f-label);font-size:8pt;letter-spacing:.26em;text-transform:uppercase;color:var(--work-accent,var(--accent))}
+.ct-title{font-family:var(--f-display);font-weight:400;font-size:24pt;line-height:1.1;margin:.15em 0 .1em;color:#111}
+.ct-meta{color:#555}
+.ct-sum{display:grid;grid-template-columns:repeat(3,1fr) 2.4fr;gap:3mm;margin:7mm 0 8mm;align-items:start}
+.ct-box{border:.3mm solid #cfcfcf;padding:3mm 3.5mm;break-inside:avoid}
+.ct-box strong{display:block;font-family:var(--f-display);font-weight:400;font-size:22pt;line-height:1;color:#111;font-variant-numeric:lining-nums tabular-nums}
+.ct-box>span{font-family:var(--f-label);font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:#666}
+.ct-diets{list-style:none;display:grid;grid-template-columns:1fr auto;gap:.5mm 4mm;margin-top:1.5mm;font-size:8.5pt}
+.ct-diets li{display:contents}
+.ct-diets em{font-style:normal;font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
+.ct-table{break-inside:avoid;margin-bottom:6mm}
+.ct-table h2{display:flex;align-items:baseline;justify-content:space-between;gap:4mm;font-family:var(--f-display);font-weight:400;font-size:14pt;border-bottom:.5mm solid var(--work-accent,var(--accent));padding-bottom:1mm;margin-bottom:1mm;color:#111}
+.ct-table h2 small{font-family:var(--f-label);font-size:7.5pt;letter-spacing:.16em;text-transform:uppercase;color:#666;white-space:nowrap}
+.ct-table table{width:100%;border-collapse:collapse}
+.ct-table th{font-family:var(--f-label);font-weight:600;font-size:7pt;letter-spacing:.18em;text-transform:uppercase;color:#777;text-align:start;padding:1.2mm 2mm}
+.ct-table td{padding:1.3mm 2mm;border-bottom:.2mm solid #e4e4e4;vertical-align:top}
+.ct-table td:first-child{width:52%}
+.ct-diet{background:var(--work-tint,#f4f1e8);font-weight:600}
+.ct-kid{display:inline-block;margin-inline-start:2mm;padding:0 1.6mm;border:.25mm solid #999;border-radius:2mm;font-family:var(--f-label);font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:#555;vertical-align:.15em}
+.ct-none{color:#9a9a9a}
+@media print{
+  html,body{width:var(--pw)}
+  body{background:none;padding:0;min-height:0}
+  .doc{display:block}
+  .page{box-shadow:none;break-after:page}
+  .page:last-child{break-after:auto}
+  .flow{box-shadow:none;padding:0;min-height:0;width:auto}
+}
+/* preview */
+.pv{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;align-items:flex-start}
+.pv-fig{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pv-fig figcaption{font:500 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222}
+.pv-fig figcaption span{color:#5f6368;font-weight:400}
+.pv-fig .doc{gap:18px}
+.pv-chart{zoom:.3}
+.pv-card{zoom:.62}
+
+
+.theme-garden{--paper:#f3f6ef;--ink:#213a2b;--muted:#58705e;--accent:#5f8457;--line:rgba(95,132,87,.45);--card:#f3f6ef;--card-ink:#213a2b;--cut:rgba(33,58,43,.18);
+  --plan-table:#e2ead9;--plan-edge:#213a2b;--plan-chair:#b5657a;--plan-wall:#5f8457;--plan-feature:rgba(95,132,87,.08);--plan-feature-2:rgba(95,132,87,.22);
+  --f-display:"Fraunces","Iowan Old Style",Georgia,"Noto Serif","Noto Naskh Arabic","Geeza Pro","Noto Serif Hebrew","Noto Serif JP","Hiragino Mincho ProN","Noto Serif KR","Noto Serif Devanagari","Noto Serif Thai",serif;--f-name:"Fraunces","Iowan Old Style",Georgia,"Noto Serif","Noto Naskh Arabic","Geeza Pro","Noto Serif Hebrew","Noto Serif JP","Hiragino Mincho ProN","Noto Serif KR","Noto Serif Devanagari","Noto Serif Thai",serif;
+  --f-text:"Fraunces","Iowan Old Style",Georgia,"Noto Serif","Noto Naskh Arabic","Geeza Pro","Noto Serif Hebrew","Noto Serif JP","Hiragino Mincho ProN","Noto Serif KR","Noto Serif Devanagari","Noto Serif Thai",serif;--f-label:"Karla","Avenir Next","Segoe UI","Noto Serif","Noto Naskh Arabic","Geeza Pro","Noto Serif Hebrew","Noto Serif JP","Hiragino Mincho ProN","Noto Serif KR","Noto Serif Devanagari","Noto Serif Thai",sans-serif;
+  --work-accent:#5f8457;--work-tint:#eaf1e4}
+.theme-garden .ch-frame{inset:calc(var(--k)*12mm);border:calc(var(--k)*.6mm) solid #5f8457;border-radius:50% 50% calc(var(--k)*4mm) calc(var(--k)*4mm) / calc(var(--k)*80mm) calc(var(--k)*80mm) calc(var(--k)*4mm) calc(var(--k)*4mm)}
+.theme-garden .ch-frame::after{content:"";position:absolute;inset:calc(var(--k)*3mm);border:calc(var(--k)*.2mm) solid #5f8457;border-radius:inherit}
+.theme-garden .chart{padding-top:calc(var(--k)*40mm)}
+.theme-garden .ch-kicker{font-weight:700;letter-spacing:.3em;color:#b5657a}
+.theme-garden .ch-title{font-style:italic;font-weight:300;font-size:6.6em;line-height:1;letter-spacing:-.01em;font-variation-settings:"SOFT" 100,"WONK" 1}
+.theme-garden .ch-sub{font-weight:300;font-size:1.7em;color:#213a2b}
+.theme-garden .ch-label{font-weight:700;letter-spacing:.32em}
+.theme-garden .ix-letter{font-style:italic;font-weight:400;font-size:2.4em;line-height:1;color:#b5657a;font-variation-settings:"SOFT" 100}
+.theme-garden .ix-list li{font-size:1.06em;font-weight:400}
+.theme-garden .ix-table{font-family:"Karla",sans-serif;font-weight:700;color:#5f8457}
+.theme-garden .fp-top{stroke:#5f8457;stroke-width:5}
+.theme-garden .fp-num{font-style:italic;font-weight:400}
+.theme-garden .fp-name{font-weight:500}
+.theme-garden .pc .orn svg{width:42mm}
+.theme-garden .pc-name{--fbase:31pt;font-style:italic;font-weight:300;font-variation-settings:"SOFT" 100,"WONK" 1}
+.theme-garden .pc-table{font-weight:700;color:#5f8457}
+.theme-garden .face-in::before{content:"";position:absolute;inset:3.4mm;border:.3mm solid #5f8457;border-radius:3mm;pointer-events:none}
+.theme-garden .escort{border-top:2.2mm solid #5f8457}
+.theme-garden .es-name{--fbase:21pt;font-style:italic;font-weight:300;font-variation-settings:"SOFT" 100}
+.theme-garden .es-table{font-weight:700}
+.theme-garden .es-num{font-style:italic;font-weight:400;color:#b5657a}
+.theme-garden .tn-num{font-style:italic;font-weight:300;font-size:150pt;line-height:.9;color:#213a2b;font-variation-settings:"SOFT" 100,"WONK" 1}
+.theme-garden .tn-label{font-weight:700;color:#b5657a}
+.theme-garden .tn-name{--fbase:28pt;font-style:italic;font-weight:300}
+.theme-garden .tn .orn svg{width:60mm}
+.theme-garden .ct-title{font-style:italic;font-weight:300}
+
+</style>
+</head>
+<body class="kind-chart">
+<main class="doc theme-garden doc-chart">
+<section class="page chart" style="--k:1.0000;--plan-share:0.3">
+<div class="ch-frame" aria-hidden="true"></div>
+<header class="ch-head">
+<p class="ch-kicker">الجمعة ١٦ تموز ٢٠٢٧ <span class="dot">·</span> حديقة بيت الجبل</p>
+<h1 class="ch-title" dir="rtl">لمّ شمل عائلة الحداد</h1>
+<p class="ch-sub" dir="rtl">ثلاثة أجيال حول مائدة واحدة</p>
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 240 40" width="240" height="40"><path d="M24 20C70 8 170 33 216 19" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="44" cy="15" rx="10" ry="3.8" transform="rotate(-35 44 15)" fill="currentColor"/><ellipse cx="64" cy="25" rx="10" ry="3.8" transform="rotate(30 64 25)" fill="currentColor"/><ellipse cx="84" cy="13" rx="10" ry="3.8" transform="rotate(-25 84 13)" fill="currentColor"/><ellipse cx="104" cy="24" rx="10" ry="3.8" transform="rotate(35 104 24)" fill="currentColor"/><ellipse cx="136" cy="25" rx="10" ry="3.8" transform="rotate(-35 136 25)" fill="currentColor"/><ellipse cx="156" cy="14" rx="10" ry="3.8" transform="rotate(28 156 14)" fill="currentColor"/><ellipse cx="176" cy="26" rx="10" ry="3.8" transform="rotate(-28 176 26)" fill="currentColor"/><ellipse cx="196" cy="15" rx="10" ry="3.8" transform="rotate(35 196 15)" fill="currentColor"/><circle cx="120" cy="21" r="3.6" fill="#b5657a"/><circle cx="127" cy="16" r="2.4" fill="#b5657a"/><circle cx="20" cy="21" r="2" fill="currentColor"/><circle cx="220" cy="19" r="2" fill="currentColor"/></svg></div>
+<p class="ch-note" dir="rtl">ابحث عن اسمك ثم عن طاولتك. الغداء عند الواحدة.</p>
+</header>
+<figure class="ch-plan"><figcaption class="ch-label">مخطط القاعة</figcaption><svg class="fp" viewBox="-60 -60 2120 1520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مخطط القاعة" preserveAspectRatio="xMidYMid meet">
+<defs><pattern id="fp-check-garden" width="100" height="100" patternUnits="userSpaceOnUse"><rect class="fp-check-a" width="100" height="100"/><rect class="fp-check-b" width="50" height="50"/><rect class="fp-check-b" x="50" y="50" width="50" height="50"/></pattern>
+<pattern id="fp-hatch-garden" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="fp-hatch-a" width="24" height="24"/><line class="fp-hatch-b" x1="0" y1="0" x2="0" y2="24"/></pattern></defs>
+<rect class="fp-room" x="0" y="0" width="2000" height="1400"/>
+<g class="fp-feature fp-buffet"><rect x="850" y="80" width="300" height="160"/>
+<rect class="fp-feature-tag" x="898.1" y="130.6" width="203.7" height="63"/>
+<text class="fp-feature-label" x="1000" y="174.7" font-size="42" text-anchor="middle" direction="rtl">البوفيه</text></g>
+<g class="fp-feature fp-other"><rect x="800" y="1140" width="400" height="220"/>
+<rect class="fp-feature-tag" x="863.5" y="1220.6" width="273" height="63"/>
+<text class="fp-feature-label" x="1000" y="1264.7" font-size="42" text-anchor="middle" direction="rtl">ساحة اللعب</text></g>
+<g class="fp-table fp-rect" data-table="1"><circle class="fp-chair" cx="376" cy="320" r="21"/><circle class="fp-chair" cx="376" cy="480" r="21"/><circle class="fp-chair" cx="438" cy="320" r="21"/><circle class="fp-chair" cx="438" cy="480" r="21"/><circle class="fp-chair" cx="500" cy="320" r="21"/><circle class="fp-chair" cx="500" cy="480" r="21"/><circle class="fp-chair" cx="562" cy="320" r="21"/><circle class="fp-chair" cx="562" cy="480" r="21"/><circle class="fp-chair" cx="624" cy="320" r="21"/><circle class="fp-chair" cx="624" cy="480" r="21"/><rect class="fp-top" x="345" y="350" width="310" height="100" rx="6"/><text class="fp-num fp-num-inline" x="500" y="416.6" font-size="46" text-anchor="middle" direction="rtl" textLength="272.8" lengthAdjust="spacingAndGlyphs">1 · الزيتون</text></g>
+<g class="fp-table fp-rect" data-table="2"><circle class="fp-chair" cx="1376" cy="320" r="21"/><circle class="fp-chair" cx="1376" cy="480" r="21"/><circle class="fp-chair" cx="1438" cy="320" r="21"/><circle class="fp-chair" cx="1438" cy="480" r="21"/><circle class="fp-chair" cx="1500" cy="320" r="21"/><circle class="fp-chair" cx="1500" cy="480" r="21"/><circle class="fp-chair" cx="1562" cy="320" r="21"/><circle class="fp-chair" cx="1562" cy="480" r="21"/><circle class="fp-chair" cx="1624" cy="320" r="21"/><circle class="fp-chair" cx="1624" cy="480" r="21"/><rect class="fp-top" x="1345" y="350" width="310" height="100" rx="6"/><text class="fp-num fp-num-inline" x="1500" y="416.6" font-size="46" text-anchor="middle" direction="rtl" textLength="272.8" lengthAdjust="spacingAndGlyphs">2 · الياسمين</text></g>
+<g class="fp-table fp-rect" data-table="3"><circle class="fp-chair" cx="376" cy="820" r="21"/><circle class="fp-chair" cx="376" cy="980" r="21"/><circle class="fp-chair" cx="438" cy="820" r="21"/><circle class="fp-chair" cx="438" cy="980" r="21"/><circle class="fp-chair" cx="500" cy="820" r="21"/><circle class="fp-chair" cx="500" cy="980" r="21"/><circle class="fp-chair" cx="562" cy="820" r="21"/><circle class="fp-chair" cx="562" cy="980" r="21"/><circle class="fp-chair" cx="624" cy="820" r="21"/><circle class="fp-chair" cx="624" cy="980" r="21"/><rect class="fp-top" x="345" y="850" width="310" height="100" rx="6"/><text class="fp-num fp-num-inline" x="500" y="916.6" font-size="46" text-anchor="middle" direction="rtl">3 · الرمان</text></g>
+<g class="fp-table fp-rect" data-table="4"><circle class="fp-chair" cx="1376" cy="820" r="21"/><circle class="fp-chair" cx="1376" cy="980" r="21"/><circle class="fp-chair" cx="1438" cy="820" r="21"/><circle class="fp-chair" cx="1438" cy="980" r="21"/><circle class="fp-chair" cx="1500" cy="820" r="21"/><circle class="fp-chair" cx="1500" cy="980" r="21"/><circle class="fp-chair" cx="1562" cy="820" r="21"/><circle class="fp-chair" cx="1562" cy="980" r="21"/><circle class="fp-chair fp-chair-open" cx="1624" cy="820" r="21"/><circle class="fp-chair fp-chair-open" cx="1624" cy="980" r="21"/><rect class="fp-top" x="1345" y="850" width="310" height="100" rx="6"/><text class="fp-num fp-num-inline" x="1500" y="916.6" font-size="46" text-anchor="middle" direction="rtl">4 · التين</text></g>
+<g class="fp-scale"><line x1="0" y1="1433" x2="500" y2="1433"/><line x1="0" y1="1421" x2="0" y2="1445"/><line x1="500" y1="1421" x2="500" y2="1445"/><text x="525" y="1443" font-size="30">5 m</text></g>
+</svg></figure>
+<h2 class="ch-label ch-find">ابحث عن مقعدك</h2>
+<div class="ch-index fit" data-key data-max="2" data-min="0.4" style="--cols:3"><div class="ch-cols">
+<section class="ix-group"><h3 class="ix-letter">آ</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">آدم الحداد</span><span class="ix-dots"></span><span class="ix-table">2</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">إ</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">إلياس خوري</span><span class="ix-dots"></span><span class="ix-table">2</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">أ</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">أنطون سعادة</span><span class="ix-dots"></span><span class="ix-table">4</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ب</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">باسل الحداد</span><span class="ix-dots"></span><span class="ix-table">3</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ت</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">تالا الحداد</span><span class="ix-dots"></span><span class="ix-table">2</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ج</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">جنى عيسى</span><span class="ix-dots"></span><span class="ix-table">3</span></li><li><span class="ix-name" dir="rtl">جود الحداد</span><span class="ix-dots"></span><span class="ix-table">2</span></li><li><span class="ix-name" dir="rtl">جورج الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">د</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">دانة نصار</span><span class="ix-dots"></span><span class="ix-table">3</span></li><li><span class="ix-name" dir="rtl">ديما الحداد</span><span class="ix-dots"></span><span class="ix-table">4</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ر</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">رامي الحداد</span><span class="ix-dots"></span><span class="ix-table">2</span></li><li><span class="ix-name" dir="rtl">رنا الحداد</span><span class="ix-dots"></span><span class="ix-table">3</span></li><li><span class="ix-name" dir="rtl">ريم الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ز</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">زين الحداد</span><span class="ix-dots"></span><span class="ix-table">3</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">س</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">سارة الحداد</span><span class="ix-dots"></span><span class="ix-table">2</span></li><li><span class="ix-name" dir="rtl">سامي الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li><li><span class="ix-name" dir="rtl">سلمى الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ش</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">شادي الحداد</span><span class="ix-dots"></span><span class="ix-table">4</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ط</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">طارق نصار</span><span class="ix-dots"></span><span class="ix-table">3</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ع</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">عصام منصور</span><span class="ix-dots"></span><span class="ix-table">4</span></li><li><span class="ix-name" dir="rtl">عمر نصار</span><span class="ix-dots"></span><span class="ix-table">3</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">غ</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">غادة سعادة</span><span class="ix-dots"></span><span class="ix-table">4</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ف</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">فادي خوري</span><span class="ix-dots"></span><span class="ix-table">2</span></li><li><span class="ix-name" dir="rtl">فرح الحداد</span><span class="ix-dots"></span><span class="ix-table">4</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ك</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">كريم الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li><li><span class="ix-name" dir="rtl">كنان عيسى</span><span class="ix-dots"></span><span class="ix-table">3</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ل</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">ليلى خوري</span><span class="ix-dots"></span><span class="ix-table">2</span></li><li><span class="ix-name" dir="rtl">لين الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">م</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">مازن عيسى</span><span class="ix-dots"></span><span class="ix-table">3</span></li><li><span class="ix-name" dir="rtl">مايا خوري</span><span class="ix-dots"></span><span class="ix-table">2</span></li><li><span class="ix-name" dir="rtl">مريم الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ن</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">نبيل الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li><li><span class="ix-name" dir="rtl">نور الحداد</span><span class="ix-dots"></span><span class="ix-table">2</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ه</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">هالة منصور</span><span class="ix-dots"></span><span class="ix-table">4</span></li><li><span class="ix-name" dir="rtl">هدى الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">و</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">وليد الحداد</span><span class="ix-dots"></span><span class="ix-table">3</span></li></ol></section>
+<section class="ix-group"><h3 class="ix-letter">ي</h3><ol class="ix-list"><li><span class="ix-name" dir="rtl">ياسمينة منصور</span><span class="ix-dots"></span><span class="ix-table">4</span></li><li><span class="ix-name" dir="rtl">يوسف الحداد</span><span class="ix-dots"></span><span class="ix-table">1</span></li></ol></section>
+</div></div>
+</section>
+</main>
+<script>(function(){function over(e){return (!e.classList.contains('fit-one')&&e.scrollHeight>e.clientHeight+1)||e.scrollWidth>e.clientWidth+1}
+function one(e){var hi=parseFloat(e.getAttribute('data-max')||'1'),lo=parseFloat(e.getAttribute('data-min')||'0.4');e.style.setProperty('--fs',String(hi));if(!over(e)){e.setAttribute('data-scale',String(hi));return true}
+for(var i=0;i<12;i++){var m=(lo+hi)/2;e.style.setProperty('--fs',String(m));if(over(e))hi=m;else lo=m}var s=Math.floor(lo*1000)/1000;e.style.setProperty('--fs',String(s));e.setAttribute('data-scale',String(s));return !over(e)}
+function fit(){var bad=0,low=1;document.querySelectorAll('.fit').forEach(function(e){if(!one(e))bad++;if(e.hasAttribute('data-key'))low=Math.min(low,parseFloat(e.getAttribute('data-scale')))});var r=document.documentElement;r.setAttribute('data-fit',bad?'overflow':'ok');r.setAttribute('data-scale',String(low))}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('load',fit);addEventListener('beforeprint',fit)})();</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/isatimur/seating-md/main/schema/seating-md.schema.json",
+  "title": "The Lanternlight Ball",
+  "subtitle": "In aid of the Lanternlight Children’s Trust",
+  "date": "Saturday 20 November 2027 · Black tie",
+  "venue": "The Meridian Rooms",
+  "note": "Dinner at eight. The auction opens after dessert.",
+  "theme": "gala",
+  "poster": "a2",
+  "paper": "a4",
+  "lang": "en-GB",
+  "assign": true,
+  "room": { "width": 26, "depth": 20 },
+  "tables": [
+    { "number": 1, "name": "Aurora", "shape": "round", "seats": 10, "x": 5, "y": 7 },
+    { "number": 2, "name": "Vega", "shape": "round", "seats": 10, "x": 10.3, "y": 7 },
+    { "number": 3, "name": "Lyra", "shape": "round", "seats": 10, "x": 15.7, "y": 7 },
+    { "number": 4, "name": "Sirius", "shape": "round", "seats": 10, "x": 21, "y": 7 },
+    { "number": 5, "name": "Orion", "shape": "round", "seats": 10, "x": 5, "y": 12.6 },
+    { "number": 6, "name": "Cassiopeia", "shape": "round", "seats": 10, "x": 10.3, "y": 12.6 },
+    { "number": 7, "name": "Andromeda", "shape": "round", "seats": 10, "x": 15.7, "y": 12.6 },
+    { "number": 8, "name": "Polaris", "shape": "round", "seats": 10, "x": 21, "y": 12.6 }
+  ],
+  "features": [
+    { "label": "Stage", "kind": "stage", "x": 9, "y": 0.8, "w": 8, "h": 3 },
+    { "label": "Auction", "kind": "other", "x": 0.8, "y": 16.6, "w": 5.5, "h": 2.6 },
+    { "label": "Champagne bar", "kind": "bar", "x": 19.5, "y": 16.6, "w": 5.7, "h": 2.6 },
+    { "label": "Entrance", "kind": "door", "x": 11, "y": 18.8, "w": 4, "h": 1.2 }
+  ],
+  "rules": {
+    "together": [["Sir Alistair Venn", "Margot Venn"]],
+    "apart": [["Hugo Marchbank", "Celia Ashdown"]]
+  },
+  "guests": "charity-gala.csv"
+}
